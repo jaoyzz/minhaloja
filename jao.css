@@ -1,0 +1,178 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #f5f5f5;
+}
+
+.profile-header {
+  text-align: center;
+  padding: 30px 20px;
+  background: linear-gradient(180deg, #222, #444);
+  color: white;
+}
+
+.profile-pic {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  border: 3px solid white;
+  object-fit: cover;
+}
+
+.search-container {
+  padding: 15px;
+  text-align: center;
+}
+
+.search-container input {
+  width: 90%;
+  padding: 10px;
+  border-radius: 25px;
+  border: 1px solid #ccc;
+}
+
+.tabs {
+  display: flex;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.tab {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  background: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.tab.active {
+  border-bottom: 3px solid #ff3c00;
+  color: #ff3c00;
+}
+
+.filters {
+  display: flex;
+  overflow-x: auto;
+  padding: 10px;
+  gap: 10px;
+}
+
+.filter {
+  border: none;
+  padding: 8px 12px;
+  border-radius: 20px;
+  background: #ddd;
+  cursor: pointer;
+}
+
+.filter.active {
+  background: #ff3c00;
+  color: white;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 15px;
+  padding: 15px;
+}
+
+.product-card {
+  background: white;
+  border-radius: 10px;
+  padding: 10px;
+  position: relative;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.product-card img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.discount {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #ff3c00;
+  color: white;
+  padding: 5px 8px;
+  font-size: 12px;
+  border-radius: 5px;
+}
+
+.price {
+  color: #ff3c00;
+  font-weight: bold;
+  margin-top: 5px;
+}
+
+.sold {
+  font-size: 12px;
+  color: gray;
+}
+.jao-img {
+  width: 90px;        /* tamanho */
+  height: 90px;
+  border-radius: 50%; /* deixa redonda */
+  object-fit: cover;  /* evita deformar */
+}
+/* CARROSSEL */
+/* CARROSSEL */
+.carrossel {
+    width: 90%;          /* ocupa quase toda largura no celular */
+    max-width: 320px;    /* tamanho máximo menor */
+    height: 320px;       /* altura reduzida */
+    margin: 30px auto 10px;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15); /* opcional: visual moderno */
+}
+
+/* IMAGENS */
+.carrossel img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+}
+
+/* IMAGEM ATIVA */
+.carrossel img.ativa {
+    display: block;
+}
+
+
+/* BOTÕES DO CARROSSEL */
+.Botoes {
+    text-align: center;
+}
+
+.Botoes button {
+    padding: 12px;
+    margin: 5px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    background-color: #7293a9;
+    color: white;
+    font-size: 16px;
+}
+.carrossel img {
+  display: none;
+  width: 100%;
+  border-radius: 10px;
+}
+
+.carrossel img.ativa {
+  display: block;
+}
+
+.botoes {
+  margin-top: 10px;
+}
+.principal {
+  text-align: center;
+  
+}

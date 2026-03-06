@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perfil - Link na Bio</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background: linear-gradient(180deg, #000000, #000000);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: white;
+}
+
+.container {
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+    padding: 20px;
+}
+
+.profile-img {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid white;
+    margin-bottom: 15px;
+}
+
+h1 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    font-size: 14px;
+    opacity: 0.9;
+    margin-bottom: 25px;
+    line-height: 1.5;
+}
+
+.link-button {
+    background: transparent;
+    border: 2px solid white;
+    color: white;
+    padding: 16px;
+    margin: 12px 0;
+    border-radius: 40px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+    width: 100%;
+}
+
+.link-button:hover {
+    background: white;
+    color: #000000;
+    transform: scale(1.03);
+}
+
+.footer {
+    margin-top: 30px;
+    font-size: 12px;
+    opacity: 0.8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <img src="jr.png" class="profile-img" alt="Foto Perfil">
+
+    <h1>Joao Reis</h1>
+
+    <div class="subtitle">
+        ⭐ 300K+ Followers 📱 | 5M+ Views <br>
+        💼 Empresário 🎥 Criador 👗 Stylist
+    </div>
+
+
+
+    <button class="link-button" onclick="openLink('https://br.shein.com')">
+        👕 Fonte das minhas roupas
+    </button>
+
+    <button class="link-button"   onclick="window.location.href='jp.html'">
+        🏪 Indicações.pj
+    </button>
+
+    <button class="link-button" onclick="openLink('mailto:joaopaulodossantoslopes25@gmail.com')">
+        ✉️ E-Mail para parcerias
+    </button>
+
+    <button class="link-button" onclick="openLink('https://www.tiktok.com/@joaoreis.0?is_from_webapp=1&sender_device=pc')">
+        🎵 TikTok
+    </button>
+    <button class="link-button" onclick="openLink('https://www.instagram.com/_.jaoyzz?igsh=MW83cnFwOHVqZXRsZw==')">
+       🥷 instagram
+    </button>
+
+    <div class="footer">
+        Construindo o futuro com você.
+    </div>
+</div>
+
+<script>
+function openLink(url) {
+    window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>

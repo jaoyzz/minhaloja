@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Indicações.pj</title>
+  <link rel="stylesheet" href="jao.css">
+</head>
+<body>
+
+ 
+  <header class="profile-header">
+    <img src="jao.png" class="jao-img">
+    <h1>Indicações.pj</h1>
+    <p>Eleve seus estilo com minhas indicações ⬇️</p>
+  </header>
+
+  
+  <div class="search-container">
+    <input type="text" id="searchInput" placeholder="Buscar Produto...">
+  </div>
+
+  <div class="tabs">
+    <button class="tab active">Produtos</button>
+    <button class="tab">Categorias</button>
+    
+
+  </div>
+  <section id="principal">
+    
+
+    <div class="carrossel">
+        <img src="foto1.jpg" class="ativa">
+        <img src="foto2.jpg">
+        <img src="foto3.jpg">
+        <img src="foto4.jpg">
+        <img src="foto5.jpg">
+    </div>
+
+    <div class="Botoes">
+        <button onclick="anterior()">Anterior</button>
+        <button onclick="proximo()">Próximo</button>
+    </div>
+
+</section>
+
+  <!-- FILTROS -->
+  <div class="filters">
+    <button class="filter active" data-filter="recent">Mais Recentes</button>
+    <button class="filter" data-filter="popular">Popular</button>
+    <button class="filter" data-filter="sold">Mais Vendidos</button>
+    <button class="filter" data-filter="price">Preço</button>
+  </div>
+
+  <!-- PRODUTOS -->
+  <div class="products" id="productList">
+  </div>
+
+  <script src="jp.js"></script>
+</body>
+</html>
