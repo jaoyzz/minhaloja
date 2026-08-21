@@ -1,0 +1,831 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    color: white;
+
+    background:
+        radial-gradient(
+            circle at 15% 20%,
+            rgba(131, 58, 180, 0.20),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 85% 25%,
+            rgba(0, 242, 234, 0.12),
+            transparent 28%
+        ),
+        radial-gradient(
+            circle at 75% 80%,
+            rgba(255, 0, 80, 0.14),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 20% 85%,
+            rgba(252, 176, 69, 0.08),
+            transparent 25%
+        ),
+        #050507;
+
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* =========================================================
+   FUNDO ANIMADO
+   ========================================================= */
+
+body::before {
+    content: "";
+
+    position: fixed;
+    inset: -50%;
+
+    z-index: -2;
+
+    background:
+        radial-gradient(
+            circle at 30% 30%,
+            rgba(131, 58, 180, 0.18),
+            transparent 25%
+        ),
+        radial-gradient(
+            circle at 70% 30%,
+            rgba(0, 242, 234, 0.10),
+            transparent 25%
+        ),
+        radial-gradient(
+            circle at 60% 70%,
+            rgba(255, 0, 80, 0.12),
+            transparent 28%
+        ),
+        radial-gradient(
+            circle at 30% 80%,
+            rgba(252, 176, 69, 0.08),
+            transparent 22%
+        );
+
+    filter: blur(70px);
+
+    animation: movimentoFundo 18s ease-in-out infinite alternate;
+}
+
+
+/* Segunda camada para dar profundidade */
+
+body::after {
+    content: "";
+
+    position: fixed;
+    inset: 0;
+
+    z-index: -1;
+
+    background:
+        linear-gradient(
+            120deg,
+            rgba(255,255,255,0.015),
+            transparent 40%
+        ),
+        radial-gradient(
+            circle at center,
+            transparent 40%,
+            rgba(0,0,0,0.35) 100%
+        );
+
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   MOVIMENTO DAS CORES
+   ========================================================= */
+
+@keyframes movimentoFundo {
+
+    0% {
+        transform:
+            translate(-5%, -3%)
+            scale(1);
+    }
+
+    25% {
+        transform:
+            translate(4%, -1%)
+            scale(1.05);
+    }
+
+    50% {
+        transform:
+            translate(2%, 5%)
+            scale(1.08);
+    }
+
+    75% {
+        transform:
+            translate(-4%, 3%)
+            scale(1.04);
+    }
+
+    100% {
+        transform:
+            translate(5%, -4%)
+            scale(1.08);
+    }
+
+}
+
+.container {
+    position: relative;
+
+    width: 100%;
+    max-width: 420px;
+
+    padding: 25px;
+
+    text-align: center;
+
+    background: rgba(10, 10, 15, 0.35);
+
+    border: 1px solid rgba(255, 255, 255, 0.06);
+
+    border-radius: 28px;
+
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+
+    box-shadow:
+        0 25px 80px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.profile-img {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid white;
+    margin-bottom: 15px;
+}
+
+/* Efeito atras da foto do profile */
+.profile-img {
+    position: relative;
+
+    width: 110px;
+    height: 110px;
+
+    border-radius: 50%;
+
+    object-fit: cover;
+
+    border: 3px solid rgba(255, 255, 255, 0.9);
+
+    margin-bottom: 15px;
+
+    box-shadow:
+        0 0 15px rgba(131, 58, 180, 0.35),
+        0 0 35px rgba(255, 0, 80, 0.15);
+
+    animation: fotoGlow 4s ease-in-out infinite alternate;
+}
+
+@keyframes fotoGlow {
+
+    0% {
+        box-shadow:
+            0 0 15px rgba(131, 58, 180, 0.25),
+            0 0 30px rgba(255, 0, 80, 0.10);
+    }
+
+    100% {
+        box-shadow:
+            0 0 25px rgba(131, 58, 180, 0.45),
+            0 0 45px rgba(255, 0, 80, 0.20);
+    }
+
+}
+
+h1 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    font-size: 14px;
+    opacity: 0.9;
+    margin-bottom: 25px;
+    line-height: 1.5;
+}
+
+.footer {
+    margin-top: 30px;
+    font-size: 12px;
+    opacity: 0.8;
+}
+
+
+/* CSS dos botões tiktok e instagram */
+.Button_tiktok_instagram {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    margin: 30px 0;
+}
+
+/* BOTÕES */
+
+.Button_tiktok_instagram a {
+    position: relative;
+
+    width: 45px;
+    height: 45px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 20px;
+
+    color: white;
+    text-decoration: none;
+
+    overflow: hidden;
+
+    font-size: 28px;
+
+    transition: 
+        transform 0.4s ease,
+        width 0.4s ease,
+        box-shadow 0.4s ease;
+
+    animation: flutuar 3s ease-in-out infinite;
+}
+
+/* ÍCONE */
+
+.Button_tiktok_instagram i {
+    position: relative;
+    z-index: 2;
+
+    transition: 
+        transform 0.4s ease,
+        filter 0.4s ease;
+}
+
+/* TEXTO */
+
+.Button_tiktok_instagram span {
+    position: absolute;
+
+    opacity: 0;
+    transform: translateX(15px);
+
+    font-size: 15px;
+    font-weight: 600;
+
+    transition: all 0.4s ease;
+}
+
+/* TIKTOK */
+
+#tiktok_button {
+    background: linear-gradient(
+        135deg,
+        #000000,
+        #111111,
+        #222222
+    );
+
+    box-shadow:
+        0 0 10px rgba(0, 242, 234, 0.3),
+        0 0 25px rgba(255, 0, 80, 0.15);
+}
+
+/* Efeito colorido do TikTok */
+
+#tiktok_button::before {
+    content: "";
+
+    position: absolute;
+
+    width: 140%;
+    height: 140%;
+
+    background: linear-gradient(
+        45deg,
+        #00f2ea,
+        transparent 40%,
+        #ff0050
+    );
+
+    opacity: 0.25;
+
+    animation: girar 4s linear infinite;
+}
+
+/* INSTAGRAM */
+
+#instagram_button {
+    background: linear-gradient(
+        135deg,
+        #833ab4,
+        #fd1d1d,
+        #fcb045
+    );
+
+    background-size: 200% 200%;
+
+    animation:
+        flutuar 3s ease-in-out infinite,
+        gradiente 5s ease infinite;
+
+    box-shadow:
+        0 0 15px rgba(225, 48, 108, 0.4),
+        0 0 35px rgba(131, 58, 180, 0.2);
+}
+
+/* HOVER */
+
+.Button_tiktok_instagram a:hover {
+    width: 150px;
+
+    border-radius: 18px;
+
+    transform: translateY(-8px) scale(1.05);
+
+    animation: none;
+}
+
+/* ÍCONE NO HOVER */
+
+.Button_tiktok_instagram a:hover i {
+    transform: translateX(-35px) scale(1.1);
+
+    filter: drop-shadow(0 0 8px white);
+}
+
+/* MOSTRA O TEXTO */
+
+.Button_tiktok_instagram a:hover span {
+    opacity: 1;
+
+    transform: translateX(22px);
+}
+
+/* BRILHO PASSANDO */
+
+.Button_tiktok_instagram a::after {
+    content: "";
+
+    position: absolute;
+
+    top: -100%;
+    left: -100%;
+
+    width: 60%;
+    height: 300%;
+
+    background: rgba(255, 255, 255, 0.25);
+
+    transform: rotate(25deg);
+
+    transition: left 0.7s ease;
+}
+
+.Button_tiktok_instagram a:hover::after {
+    left: 140%;
+}
+
+/* FLUTUAÇÃO */
+
+@keyframes flutuar {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-6px);
+    }
+
+}
+
+/* GRADIENTE INSTAGRAM */
+
+@keyframes gradiente {
+
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+
+}
+
+/* GIRO DO TIKTOK */
+
+@keyframes girar {
+
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+
+}
+
+
+/* CSS para os botões de ação */
+/* =========================================================
+   BOTÕES DE AÇÃO
+   ========================================================= */
+
+.link-button {
+    position: relative;
+
+    width: 100%;
+    min-height: 62px;
+
+    margin: 12px 0;
+    padding: 0 22px;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 16px;
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 18px;
+
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.07);
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    font-size: 16px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, 0.20),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease,
+        border-color 0.35s ease,
+        background 0.35s ease;
+
+    animation: buttonEntrada 0.7s ease both;
+}
+
+
+/* =========================================================
+   BRILHO INTERNO
+   ========================================================= */
+
+.link-button::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: -120%;
+
+    width: 70%;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.25),
+        transparent
+    );
+
+    transform: skewX(-20deg);
+
+    transition: left 0.7s ease;
+}
+
+
+/* =========================================================
+   HOVER
+   ========================================================= */
+
+.link-button:hover {
+    transform: translateY(-5px) scale(1.015);
+
+    border-color: rgba(255, 255, 255, 0.35);
+
+    box-shadow:
+        0 15px 35px rgba(0, 0, 0, 0.30),
+        0 0 20px rgba(255, 255, 255, 0.08);
+
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.link-button:hover::before {
+    left: 140%;
+}
+
+
+/* =========================================================
+   CLIQUE
+   ========================================================= */
+
+.link-button:active {
+    transform: scale(0.97);
+}
+
+
+/* =========================================================
+   ÍCONES
+   ========================================================= */
+
+.link-button i {
+    position: relative;
+
+    width: 38px;
+    height: 38px;
+
+    min-width: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+
+    font-size: 20px;
+
+    color: white;
+
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease,
+        filter 0.35s ease;
+}
+
+.link-button:hover i {
+    transform: rotate(-8deg) scale(1.15);
+
+    filter:
+        drop-shadow(0 0 6px rgba(255,255,255,0.7));
+}
+
+
+/* =========================================================
+   PLANILHA
+   ========================================================= */
+
+.link-button:nth-of-type(1) i {
+    background: linear-gradient(
+        135deg,
+        #00c853,
+        #00e676,
+        #69f0ae
+    );
+
+    box-shadow:
+        0 0 12px rgba(0, 230, 118, 0.45);
+}
+
+
+/* =========================================================
+   SHEIN / ROUPAS
+   ========================================================= */
+
+.link-button:nth-of-type(2) i {
+    background: linear-gradient(
+        135deg,
+        #ff006e,
+        #ff4081,
+        #ff80ab
+    );
+
+    box-shadow:
+        0 0 12px rgba(255, 0, 110, 0.45);
+}
+
+
+/* =========================================================
+   INDICAÇÕES
+   ========================================================= */
+
+.link-button:nth-of-type(3) i {
+    background: linear-gradient(
+        135deg,
+        #ffb300,
+        #ffca28,
+        #ffe082
+    );
+
+    color: #5d4100;
+
+    box-shadow:
+        0 0 12px rgba(255, 193, 7, 0.5);
+}
+
+
+/* =========================================================
+   SUA MARCA
+   ========================================================= */
+
+.link-button:nth-of-type(4) i {
+    background: linear-gradient(
+        135deg,
+        #7c4dff,
+        #651fff,
+        #b388ff
+    );
+
+    box-shadow:
+        0 0 12px rgba(124, 77, 255, 0.5);
+}
+
+
+/* =========================================================
+   E-MAIL
+   ========================================================= */
+
+.link-button:nth-of-type(5) i {
+    background: linear-gradient(
+        135deg,
+        #2196f3,
+        #03a9f4,
+        #00bcd4
+    );
+
+    box-shadow:
+        0 0 12px rgba(3, 169, 244, 0.5);
+}
+
+
+/* =========================================================
+   TIKTOK
+   ========================================================= */
+
+.link-button:nth-of-type(6) i {
+    background: linear-gradient(
+        135deg,
+        #00f2ea,
+        #000000,
+        #ff0050
+    );
+
+    box-shadow:
+        0 0 12px rgba(0, 242, 234, 0.4),
+        0 0 15px rgba(255, 0, 80, 0.3);
+}
+
+
+/* =========================================================
+   WHATSAPP
+   ========================================================= */
+
+.link-button:nth-of-type(7) i {
+    background: linear-gradient(
+        135deg,
+        #00c853,
+        #25d366,
+        #69f0ae
+    );
+
+    box-shadow:
+        0 0 15px rgba(37, 211, 102, 0.5);
+}
+
+
+/* =========================================================
+   INSTAGRAM
+   ========================================================= */
+
+.link-button:nth-of-type(8) i {
+    background: linear-gradient(
+        135deg,
+        #833ab4,
+        #fd1d1d,
+        #fcb045
+    );
+
+    background-size: 200% 200%;
+
+    animation: instagramGradient 4s ease infinite;
+
+    box-shadow:
+        0 0 12px rgba(225, 48, 108, 0.5);
+}
+
+
+/* =========================================================
+   ANIMAÇÃO DE ENTRADA
+   ========================================================= */
+
+@keyframes buttonEntrada {
+
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* =========================================================
+   GRADIENTE DO INSTAGRAM
+   ========================================================= */
+
+@keyframes instagramGradient {
+
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+
+}
+
+
+/* =========================================================
+   ANIMAÇÃO DOS ÍCONES
+   ========================================================= */
+
+.link-button:hover i {
+    animation: iconPulse 0.6s ease;
+}
+
+@keyframes iconPulse {
+
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.25) rotate(-10deg);
+    }
+
+    100% {
+        transform: scale(1.15) rotate(-8deg);
+    }
+
+}
+
+
+/* =========================================================
+   EFEITO DE PULSO NOS BOTÕES
+   ========================================================= */
+
+.link-button:hover {
+    animation: buttonGlow 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes buttonGlow {
+
+    from {
+        box-shadow:
+            0 12px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    to {
+        box-shadow:
+            0 15px 35px rgba(0, 0, 0, 0.30),
+            0 0 18px rgba(255, 255, 255, 0.12);
+    }
+
+}
